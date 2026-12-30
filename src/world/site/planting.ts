@@ -88,9 +88,9 @@ export function plants(): Items {
   POTS.forEach(([x, z], i) => shrub(i % 3 ? 'bush' : i % 2 ? 'bushWhite' : 'bushYellow', x, 0.32, z, 0.32 + r() * 0.08))
   // Yellow blossom against the south wall, seen from the approach road.
   for (let x = -74; x < GATE.x0 - 2; x += 2) shrub(r() < 0.5 ? 'bushYellow' : 'bush', x, 0, SOUTH_WALL_Z + 0.95 + jitter(0.2), 1.2 + r() * 0.45)
-  // Crowded big bushes strictly along the south edge of Gate 2's side-entry stone path (between the stone path and the outer road).
-  for (let x = 50.6; x <= 59.2; x += 1.25) for (const z of [176.2, 178.4, 180.6, 182.4]) {
-    shrub(r() < 0.3 ? 'bushYellow' : 'bush', x + jitter(0.45), 0, z + jitter(0.45), 1.15 + r() * 0.45, LEAFY[Math.floor(r() * 4)])
+  // Crowded big bushes strictly along the south edge of Gate 2's side-entry stone path, kept clear of gateLink (x <= 50) and the raised path (z <= 174.6).
+  for (let x = 51.8; x <= 59.2; x += 1.25) for (const z of [176.6, 178.6, 180.6, 182.4]) {
+    shrub(r() < 0.3 ? 'bushYellow' : 'bush', x + jitter(0.35), 0, z + jitter(0.35), 1.05 + r() * 0.35, LEAFY[Math.floor(r() * 4)])
   }
   // East of Gate 2's guard room (between the south wall and the outer approach road): spaced small trees sided with small street bushes.
   for (let x = SHELLS.gateCabin.x1 + 1.4; x < 111; x += 2.4) shrub(r() < 0.35 ? 'bushYellow' : 'bush', x, 0, SOUTH_WALL_Z + 0.95 + jitter(0.2), 0.72 + r() * 0.25)
